@@ -134,6 +134,12 @@ pihole {
 	reverse_proxy mountain-of-faith:80
 }
 
+papra {
+	import ts papra
+	tailscale_auth
+	reverse_proxy papra:1221
+}
+
 quire {
 	import ts quire
 	tailscale_auth

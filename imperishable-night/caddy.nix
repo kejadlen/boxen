@@ -23,6 +23,7 @@ let
     logs = "";
     # Named so the firewall can open the host's exporters to VictoriaMetrics.
     metrics = "--interface-name podman-metrics";
+    papra = "";
     quire = "";
     rss = "--subnet ${subnets.rss}";
     traces = "";
@@ -130,6 +131,7 @@ in
       "ketchup"
       "logs"
       "metrics"
+      "papra"
       "pro-tacts"
       "quire"
       "rss"

@@ -7,7 +7,8 @@ that outlives lotus-land-story has moved here, following the
 It runs the base system, Tailscale,
 node-exporter, cadvisor, restic, PostgreSQL, Caddy, Vector, Grafana,
 VictoriaMetrics, VictoriaLogs, VictoriaTraces, authelia, calibre-web,
-gotosocial, homebox, ketchup, miniflux, paperless-ngx with redis, irc
+gotosocial, homebox, ketchup, miniflux, paperless-ngx with redis,
+papra on trial at <https://papra>, irc
 (soju, with gamja served by Caddy), pro-tacts, quire, and the sites
 that only Caddy serves.
 
@@ -143,7 +144,7 @@ over podman networks, and each app gets a network that it shares only
 with Caddy: `authelia`, `books` for calibre-web, `docs` for
 paperless-ngx, `gotosocial`, `grafana`, `homebox`, `irc` for soju,
 `ketchup`, `logs` for VictoriaLogs, `metrics` for VictoriaMetrics,
-`pro-tacts`, `quire`, `rss` for miniflux, and `traces` for
+`papra`, `pro-tacts`, `quire`, `rss` for miniflux, and `traces` for
 VictoriaTraces. No app can reach another app, so none can forge the
 login headers that paperless-ngx, ketchup, quire, miniflux, and Grafana
 trust, and none can reach authelia except through Caddy. redis has no
@@ -260,7 +261,9 @@ the value and the rest of the environment into
 `/run/s6/container_environment`. Podman doesn't mount a tmpfs on `/run`,
 so the container gets one explicitly, with `exec` because s6 runs its
 services from there. Caddy, homebox, and ketchup still take environment
-files, so their secrets are on disk while they run.
+files, so their secrets are on disk while they run. papra reads its
+secrets from a rendered `papra.config.json`, like gotosocial's config
+file, at `PAPRA_CONFIG_DIR`.
 
 The file holds the following values. Those carried over came from
 lotus-land-story, which is gone, so this file holds their only copy.
@@ -283,6 +286,8 @@ lotus-land-story, which is gone, so this file holds their only copy.
 | `linode.api_token` | Carried over |
 | `miniflux.password` | Carried over; `alpha`'s login, which `CREATE_ADMIN` sets only if the user doesn't exist |
 | `paperless_ngx.secret` | Carried over |
+| `papra.auth_secret` | `openssl rand -hex 48` |
+| `papra.oidc_client_secret` | `openssl rand -hex 32`; the Authelia client stores its `authelia crypto hash generate argon2` digest |
 | `quire.github_mirror` | Carried over |
 | `quire.github_auth_header` | Carried over |
 | `quire.sentry_dsn` | Carried over |

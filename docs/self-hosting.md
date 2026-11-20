@@ -61,7 +61,8 @@ authenticates. Most private sites trust Caddy's `tailscale_auth`, which
 passes the Tailscale user as a header, so paperless-ngx, calibre-web,
 ketchup, quire, miniflux, Grafana, and pro-tacts have no login of their
 own. Authelia covers what the tailnet can't, as the OpenID Connect
-provider for Tailscale sign-in and gotosocial. A candidate that supports
+provider for Tailscale sign-in, gotosocial, and papra, which has no
+trusted-header option of its own. A candidate that supports
 a trusted login header or OpenID Connect slots in. One that insists on
 its own accounts is a cost to weigh.
 
