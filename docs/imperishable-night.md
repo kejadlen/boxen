@@ -107,9 +107,12 @@ GitHub is unreachable, the branch metrics keep their last values, and
 `node_textfile_mtime_seconds` shows their age.
 
 cadvisor runs from NixOS's `services.cadvisor` module rather than as a
-container, so it needs no host mounts, and its version comes from
-nixpkgs instead of lotus-land-story's pin. It listens on `:8080`, also
-closed publicly, and finds containers through podman's socket. The
+container, so it needs no host mounts. An overlay in observability.nix
+pins it to 0.61.1, because nixpkgs' 0.56.2 predates support for podman's
+volatile store, where every `--rm` container lives, and so reports no
+containers. Drop the overlay once nixpkgs ships 0.57.0 or later. It
+listens on `:8080`, also closed publicly, and finds containers through
+podman's socket. The
 `cadvisor` job in the same scrape.yml scrapes `imperishable-night:8080`.
 
 Vector runs from NixOS's `services.vector` module and reads container

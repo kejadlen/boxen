@@ -185,6 +185,23 @@ in
     9100 # node-exporter
   ];
 
+  # The module has no package option. 0.57.0 added podman's volatile store, which
+  # holds every --rm container; drop this once nixpkgs ships 0.57.0 or later.
+  nixpkgs.overlays = [
+    (final: prev: {
+      cadvisor = prev.cadvisor.overrideAttrs (
+        finalAttrs: prevAttrs: {
+          version = "0.61.1";
+          src = prevAttrs.src.override {
+            rev = "v${finalAttrs.version}";
+            hash = "sha256-4pl6sN/BepCEo59VQ8x0ODBm1oRoWZ4Q1ayORXsFHZ4=";
+          };
+          vendorHash = "sha256-ECLpq1vk2EqJo0DcKvCqLI7Bq3k8L8ji+wuC9It6jGw=";
+        }
+      );
+    })
+  ];
+
   # VictoriaMetrics scrapes :8080 over the tailnet; the port stays closed publicly.
   services.cadvisor = {
     enable = true;
