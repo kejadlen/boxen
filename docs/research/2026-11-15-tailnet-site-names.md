@@ -15,8 +15,8 @@ wildcard, so the DNSimple token leaves the host.
 
 ## Why move off bare names
 
-The private root is the cost. Every phone, Mac, and Apple TV that opens a
-site has to trust it, and a device that trusts it extends
+The private root is the cost. Every phone, Mac, and Apple TV that opens
+a site has to trust it, and a device that trusts it extends
 [risk 5](../threat-model.md#5-a-root-ca-with-no-limits) to that device.
 A publicly trusted certificate needs no root on the device.
 

@@ -2,11 +2,12 @@
 
 [Chainguard][chainguard] sells hardened container images, rebuilt from
 source, with signed SBOMs and build provenance. This evaluation checks
-whether any of it addresses a risk in the [threat model](../threat-model.md).
-The outcome is that it doesn't change the model. The fix it comes closest
-to, making image updates wait for a reviewed bump, is digest pinning,
-which [risk 8](../threat-model.md#8-github-as-the-root-of-trust) already
-names and which needs nothing from Chainguard.
+whether any of it addresses a risk in the
+[threat model](../threat-model.md). The outcome is that it doesn't
+change the model. The fix it comes closest to, making image updates wait
+for a reviewed bump, is digest pinning, which
+[risk 8](../threat-model.md#8-github-as-the-root-of-trust) already names
+and which needs nothing from Chainguard.
 
 [chainguard]: https://www.chainguard.dev/
 
@@ -37,8 +38,8 @@ touch, and what it would change:
 | Patching | Daily rebuilds with few known CVEs | Lands only when a bump deploys, the same as today |
 
 The third-party images that matter most are Authelia, GoToSocial,
-paperless-ngx, and miniflux. Whether Chainguard's catalog carries them is
-unchecked. Redis and Grafana are the likeliest to be there.
+paperless-ngx, and miniflux. Whether Chainguard's catalog carries them
+is unchecked. Redis and Grafana are the likeliest to be there.
 
 ## The free tiers
 
