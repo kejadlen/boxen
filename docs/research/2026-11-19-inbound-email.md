@@ -38,12 +38,12 @@ package POSTs `multipart/form-data` with two kinds of fields:
 
 The `X-Signature` header is a base64 HMAC-SHA256 of the request body,
 keyed with `INTAKE_EMAILS_WEBHOOK_SECRET` (`@owlrelay/webhook` 1.x,
-`dist/index.mjs`). A small bridge on imperishable-night can rebuild that
-request. It would read a Papra-only IMAP mailbox, parse each message,
-and POST it to Papra over a podman network. Papra then stays on the
-tailnet like every other private app. The bridge works with any option
-below that offers IMAP, hosted or not, so the choice comes down to where
-the mailboxes live.
+`dist/index.mjs`). A small script on imperishable-night can rebuild that
+request and POST it to Papra over a podman network, so Papra stays on
+the tailnet like every other private app. The script can take each
+message from the mail server as it arrives, or poll a Papra-only IMAP
+mailbox. Which fields of postal-mime's JSON Papra reads hasn't been
+checked, so the script should produce the same shape as postal-mime.
 
 [email-proxy]: https://github.com/papra-hq/email-proxy/blob/main/src/index.ts
 
@@ -169,18 +169,46 @@ rewrites its payload into Papra's.
 
 ## Recommendation
 
-Use IMAP mailboxes for everything, with paperless-ngx reading its own
-mailbox and the bridge feeding Papra from another. Of the self-hosted
-servers, maddy is the smallest that fits, since it's one binary that
-both receives and serves IMAP, and it has a NixOS module. If its beta
-IMAP misbehaves with paperless-ngx, Postfix and Dovecot replace it
-without changing the design. Stalwart was the earlier pick, but its
+The two services want different things, so the recommendation depends
+on which of them runs. Stalwart was the earlier pick for both, but its
 size and its migration-only major upgrades cut against
 [self-hosting](../self-hosting.md)'s preference for the small option.
 
-Self-hosting keeps the documents in-house at the cost of a public SMTP
-listener. Purelymail, at $10 a year, is the hosted fallback. Its trade
-is that a third party sees every document. Either way, restrict each
-paperless-ngx rule to expected senders with `filter_from`, since anyone
-can send to an address on the subdomain. Papra's intake settings have a
-sender allowlist, but its docs don't say what it does.
+### paperless-ngx alone
+
+Give paperless-ngx its own IMAP mailbox on maddy, with IMAP reachable
+only over a podman network. maddy is the smallest server that both
+receives mail and serves IMAP, and it has a NixOS module. Its beta IMAP
+is a small risk here, since paperless-ngx only searches, fetches, and
+moves messages in a mailbox that holds a few at a time. If it
+misbehaves, Postfix and Dovecot replace it.
+
+Purelymail, at $10 a year, is the hosted fallback. paperless-ngx polls
+it directly, so nothing new runs on the fleet and no port opens. Its
+trade is that a third party sees every document.
+
+### Papra alone
+
+Run Postfix with a `pipe` transport to the script that rebuilds
+email-proxy's request. No mailbox is involved, mail arrives as it's
+received instead of on a poll, and Postfix's queue retries delivery
+whenever the script exits with `EX_TEMPFAIL`, so a Papra restart loses
+nothing. The cost is owning the script. OwlRelay and the hosted webhook
+services all need Papra reachable from the internet, and a third party
+sees every document, so none of them fits.
+
+### Both
+
+Run Postfix and Dovecot. Dovecot serves paperless-ngx's mailbox and the
+`pipe` transport feeds Papra, so one server covers both natively. maddy
+would need a polling bridge for Papra, since its documentation describes
+no delivery to a command or an HTTP endpoint. That hasn't been checked
+beyond its homepage. If maddy turns out to support it, maddy covers
+both as well.
+
+### Either way
+
+Anyone can send to an address on the subdomain. Restrict each
+paperless-ngx rule to expected senders with `filter_from`. Papra's
+intake settings have a sender allowlist, but its docs don't say what it
+does.
