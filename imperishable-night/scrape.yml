@@ -10,15 +10,15 @@ scrape_configs:
   - job_name: blackbox-exporter-dns
     metrics_path: /probe
     params:
-      module: [ dns ]
+      module: [dns]
     static_configs:
       - targets:
-        - 8.8.8.8
-        - 8.8.4.4
-        - 1.1.1.1
-        - 1.0.0.1
-        - 9.9.9.9
-        - 149.112.112.112
+          - 8.8.8.8
+          - 8.8.4.4
+          - 1.1.1.1
+          - 1.0.0.1
+          - 9.9.9.9
+          - 149.112.112.112
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -32,21 +32,21 @@ scrape_configs:
   - job_name: blackbox-exporter-http
     metrics_path: /probe
     params:
-      module: [ http ]
+      module: [http]
     static_configs:
       - targets:
-        # internet
-        - https://www.facebook.com
-        - https://www.google.com
-        - https://www.linuxserver.io
-        - https://www.youtube.com
-        # personal
-        - https://auth.chislan.family
-        - https://auth.kejadlen.dev
-        - https://birbs.chislan.family
-        - https://git.kejadlen.dev
-        - https://hey.kejadlen.dev
-        - https://quire.kejadlen.dev
+          # internet
+          - https://www.facebook.com
+          - https://www.google.com
+          - https://www.linuxserver.io
+          - https://www.youtube.com
+          # personal
+          - https://auth.chislan.family
+          - https://auth.kejadlen.dev
+          - https://birbs.chislan.family
+          - https://git.kejadlen.dev
+          - https://hey.kejadlen.dev
+          - https://quire.kejadlen.dev
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -60,19 +60,19 @@ scrape_configs:
   - job_name: blackbox-exporter-http-internal
     metrics_path: /probe
     params:
-      module: [ http_internal ]
+      module: [http_internal]
     static_configs:
       - targets:
-        - https://books
-        - https://docs
-        - https://grafana
-        - https://home-assistant-5119
-        - https://homebox
-        - https://irc
-        - https://logs
-        - https://metrics
-        - https://pihole/admin/login
-        - https://rss
+          - https://books
+          - https://docs
+          - https://grafana
+          - https://home-assistant-5119
+          - https://homebox
+          - https://irc
+          - https://logs
+          - https://metrics
+          - https://pihole/admin/login
+          - https://rss
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -86,13 +86,13 @@ scrape_configs:
   - job_name: blackbox-exporter-icmp
     metrics_path: /probe
     params:
-      module: [ icmp ]
+      module: [icmp]
     static_configs:
       - targets:
-        - facebook.com
-        - google.com
-        - linuxserver.io
-        - youtube.com
+          - facebook.com
+          - google.com
+          - linuxserver.io
+          - youtube.com
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -186,7 +186,7 @@ scrape_configs:
       credentials_file: /secrets/syncthing_legacy_of_lunatic_kingdom_api_key
     static_configs:
       - targets:
-        - legacy-of-lunatic-kingdom:8384
+          - legacy-of-lunatic-kingdom:8384
 
   # Each scrape polls the UDR, so this stays slow.
   - job_name: unpoller
