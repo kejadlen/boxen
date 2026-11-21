@@ -65,9 +65,11 @@ has the Python it needs.
 
 ## Limits that can fail documents
 
-papra rejects files over `DOCUMENT_STORAGE_MAX_UPLOAD_SIZE`, 25 MiB by
-default, and stops creating tags at `MAX_TAGS_PER_ORGANIZATION`, 200 by
-default. The script creates every tag before uploading, so the tag limit
-fails the run before any document goes in. papra also rejects a file
-it already has, compared by SHA-256; the script reports those documents
-without their metadata.
+papra rejects files over `DOCUMENT_STORAGE_MAX_UPLOAD_SIZE`, which
+`containers.nix` raises from the 25 MiB default to 100 MiB, and stops
+creating tags at `MAX_TAGS_PER_ORGANIZATION`, 200 by default. An
+oversized file shows up as a broken pipe, since papra closes the
+connection before the upload finishes. The script creates every tag
+before uploading, so the tag limit fails the run before any document
+goes in. papra also rejects a file it already has, compared by
+SHA-256; the script reports those documents without their metadata.

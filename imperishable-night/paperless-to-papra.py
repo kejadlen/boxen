@@ -403,6 +403,16 @@ def main() -> int:
                 failures.append(
                     f"document {doc.pk} ({doc.title or doc.file_name}): {e}"
                 )
+            except urllib.error.URLError as e:
+                reason = e.reason
+                if isinstance(reason, BrokenPipeError):
+                    # papra hangs up on an oversized body before it's all sent.
+                    reason = (
+                        "papra closed the upload, likely over DOCUMENT_STORAGE_MAX_UPLOAD_SIZE"
+                    )
+                failures.append(
+                    f"document {doc.pk} ({doc.title or doc.file_name}): {reason}"
+                )
             finally:
                 save_state(state_path, state)
 

@@ -442,6 +442,8 @@ in
       # Authelia is the only login; registration stays on so any Authelia
       # user's first sign-in creates their papra account.
       AUTH_PROVIDERS_EMAIL_IS_ENABLED = "false";
+      # The 25 MiB default turns away scanned PDFs from paperless-ngx.
+      DOCUMENT_STORAGE_MAX_UPLOAD_SIZE = toString (100 * 1024 * 1024);
     };
     volumes = [
       "/var/lib/papra:/app/app-data"
