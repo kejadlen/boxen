@@ -1213,7 +1213,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "container_memory_usage_bytes{name=~\".+\"}",
+          "expr": "max by (name) (container_memory_working_set_bytes{job=\"cadvisor\", name=~\".+\"})",
           "legendFormat": "{{name}}",
           "range": true,
           "refId": "A"
