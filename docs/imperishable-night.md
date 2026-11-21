@@ -260,7 +260,8 @@ through `credentials_file`. miniflux reads
 `ADMIN_PASSWORD_FILE`.
 gotosocial reads all of its settings, the OIDC client secret included,
 from a config file that sops-nix renders, at `GTS_CONFIG_PATH`. Only
-OpenTelemetry's variables and `TZ` stay in its environment.
+OpenTelemetry's variables, Go's `GOMEMLIMIT`, and `TZ` stay in its
+environment.
 paperless-ngx reads `PAPERLESS_SECRET_KEY_FILE`, but its s6 init copies
 the value and the rest of the environment into
 `/run/s6/container_environment`. Podman doesn't mount a tmpfs on `/run`,

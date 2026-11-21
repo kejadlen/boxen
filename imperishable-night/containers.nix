@@ -224,6 +224,8 @@ in
       OTEL_METRICS_PRODUCERS = "prometheus";
       OTEL_METRICS_EXPORTER = "prometheus";
       OTEL_EXPORTER_PROMETHEUS_HOST = "gotosocial";
+      # Federation fetch bursts otherwise let the heap double before a GC.
+      GOMEMLIMIT = "400MiB";
       TZ = "UTC";
     };
     volumes = [
