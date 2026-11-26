@@ -94,10 +94,12 @@ turned on.
 
 `boxen-tailscale` is an OAuth client. Besides reading devices, it mints
 imperishable-night's bootstrap auth key, so it needs write access on the
-`auth_keys` scope and `tag:server` among its tags. The tailnet keys are
-the only secrets that do reach state, as each `tailscale_tailnet_key`'s
-sensitive `key`. The bootstrap key is single-use and expires after a
-day. Caddy's key is reusable and lasts 90 days.
+`auth_keys` scope and `tag:server` among its tags. Two kinds of secret
+do reach state. The first is each `tailscale_tailnet_key`'s sensitive
+`key`. The bootstrap key is single-use and expires after a day. Caddy's
+key is reusable and lasts 90 days. The second is the Wi-Fi SSIDs and
+passphrases in Hakurei Shrine, read through a data source; see
+[UniFi](unifi.md#wlan-names-and-passphrases).
 
 [external]: https://opentofu.org/docs/language/state/encryption/
 

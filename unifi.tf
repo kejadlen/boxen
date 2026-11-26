@@ -1,0 +1,529 @@
+import {
+  to = unifi_network.home
+  id = "name=Home"
+}
+
+import {
+  to = unifi_network.iot_local
+  id = "name=IoT Local"
+}
+
+import {
+  to = unifi_network.iot_cloud
+  id = "name=IoT Cloud"
+}
+
+import {
+  to = unifi_network.guest
+  id = "name=Guest"
+}
+
+import {
+  to = unifi_wlan.main
+  id = "name=${nonsensitive(local.wifi["main"].ssid)}"
+}
+
+import {
+  to = unifi_wlan.guest
+  id = "name=${nonsensitive(local.wifi["guest"].ssid)}"
+}
+
+import {
+  to = unifi_wlan.iot
+  id = "name=${nonsensitive(local.wifi["IoT"].ssid)}"
+}
+
+import {
+  to = unifi_firewall_zone.iot
+  id = "53cd656c-115e-473a-b564-07999ade2bd0"
+}
+
+import {
+  to = unifi_firewall_policy.allow_return_traffic
+  id = "0f90a0b0-d5f4-471a-aa2f-ce44fe382aea"
+}
+
+# The controller's default AP and user groups, which every WLAN uses.
+locals {
+  unifi_default_ap_group_id   = "3c072427-020b-4574-a8e9-40734cdb4ecc"
+  unifi_default_user_group_id = "04620fca-dcab-41a3-a581-851efdeb058a"
+}
+
+# Hakurei Shrine: one section per WLAN. A data source rather than an
+# ephemeral, since a WLAN's name can't be write-only; the item lands in state.
+data "onepassword_item" "wifi" {
+  vault = local.op_vault
+  uuid  = "qdfwzwjj3droram2bez5efqfli"
+}
+
+# Without passphrase_wo_version, a passphrase is sent only when a WLAN is
+# created; set the version to push a rotation.
+locals {
+  wifi = {
+    for label, section in data.onepassword_item.wifi.section_map : label => {
+      ssid       = section.field_map["network name"].value
+      passphrase = section.field_map["wireless network password"].value
+    }
+  }
+}
+
+data "unifi_firewall_zone" "internal" {
+  name = "Internal"
+}
+
+resource "unifi_firewall_zone" "iot" {
+  name        = "IoT"
+  network_ids = [unifi_network.iot_cloud.id, unifi_network.iot_local.id]
+}
+
+resource "unifi_wlan" "guest" {
+  ap_group = {
+    ids  = [local.unifi_default_ap_group_id]
+    mode = "all"
+  }
+  bss_transition       = true
+  dtim_6e              = 3
+  dtim_mode            = "default"
+  dtim_na              = 3
+  dtim_ng              = 1
+  enabled              = true
+  enhanced_iot         = false
+  fast_roaming_enabled = false
+  group_rekey          = 0
+  hide_ssid            = false
+  hotspot2conf_enabled = false
+  iapp_enabled         = true
+  is_guest             = false
+  l2_isolation         = false
+  mac_filter = {
+    enabled = false
+    policy  = "allow"
+  }
+  minimum_data_rate_2g_kbps      = 1000
+  minimum_data_rate_5g_kbps      = 6000
+  minrate_setting_preference     = "auto"
+  mlo_enabled                    = false
+  multicast_enhance              = false
+  name                           = local.wifi["guest"].ssid
+  nas_identifier_type            = "bssid"
+  network_id                     = unifi_network.home.id
+  no2ghz_oui                     = true
+  passphrase_wo                  = local.wifi["guest"].passphrase
+  pmf_mode                       = "optional"
+  private_preshared_keys_enabled = false
+  proxy_arp                      = false
+  radius = {
+    mac_auth_enabled = false
+  }
+  roaming_assistant_6e = {
+    enabled = true
+    rssi    = -88
+  }
+  roaming_assistant_na = {
+    enabled = false
+    rssi    = -75
+  }
+  security      = "wpapsk"
+  uapsd         = false
+  user_group_id = local.unifi_default_user_group_id
+  vlan_enabled  = false
+  wlan_band     = "both"
+  wlan_bands    = ["2g", "5g", "6g"]
+  wpa = {
+    enc  = "ccmp"
+    mode = "wpa2"
+  }
+  wpa3 = {
+    enhanced_192 = false
+    fast_roaming = false
+    support      = true
+    transition   = true
+  }
+}
+
+resource "unifi_network" "guest" {
+  auto_scale = true
+  dhcp_server = {
+    boot = {
+      enabled = false
+    }
+    conflict_checking = true
+    dns = {
+      enabled = false
+    }
+    enabled         = true
+    gateway_enabled = false
+    leasetime       = "24h0m0s"
+    ntp = {
+      enabled = false
+    }
+    start               = "192.168.20.6"
+    stop                = "192.168.20.254"
+    time_offset_enabled = false
+    wins = {
+      enabled = false
+    }
+  }
+  enabled         = true
+  gateway_type    = "default"
+  igmp_snooping   = false
+  internet_access = true
+  ipv6 = {
+    aliases                   = []
+    client_address_assignment = "slaac"
+    interface_type            = "none"
+    pd = {
+      auto_prefixid_enabled = true
+      start                 = "::2"
+      stop                  = "::7d1"
+    }
+    ra = {
+      enabled            = true
+      preferred_lifetime = "4h0m0s"
+      priority           = "high"
+    }
+    setting_preference = "auto"
+  }
+  lte_lan             = true
+  multicast_dns       = true
+  name                = "Guest"
+  network_isolation   = false
+  purpose             = "guest"
+  setting_preference  = "manual"
+  subnet              = "192.168.20.1/24"
+  third_party_gateway = false
+  vlan                = 2
+}
+
+resource "unifi_network" "iot_cloud" {
+  auto_scale = true
+  dhcp_server = {
+    boot = {
+      enabled = false
+    }
+    conflict_checking = true
+    dns = {
+      enabled = false
+    }
+    enabled         = true
+    gateway_enabled = false
+    leasetime       = "24h0m0s"
+    ntp = {
+      enabled = false
+    }
+    start               = "192.168.40.6"
+    stop                = "192.168.40.254"
+    time_offset_enabled = false
+    wins = {
+      enabled = false
+    }
+  }
+  enabled         = true
+  gateway_type    = "default"
+  igmp_snooping   = false
+  internet_access = true
+  ipv6 = {
+    aliases        = []
+    interface_type = "none"
+    pd = {
+      auto_prefixid_enabled = false
+    }
+    ra = {
+      enabled = false
+    }
+    setting_preference = "manual"
+  }
+  lte_lan             = true
+  multicast_dns       = true
+  name                = "IoT Cloud"
+  network_isolation   = true
+  purpose             = "corporate"
+  setting_preference  = "manual"
+  subnet              = "192.168.40.1/24"
+  third_party_gateway = false
+  vlan                = 4
+}
+
+resource "unifi_network" "home" {
+  auto_scale = true
+  dhcp_server = {
+    boot = {
+      enabled = false
+    }
+    conflict_checking = true
+    dns = {
+      enabled = false
+    }
+    enabled         = true
+    gateway_enabled = false
+    leasetime       = "24h0m0s"
+    ntp = {
+      enabled = false
+    }
+    start               = "192.168.10.6"
+    stop                = "192.168.10.254"
+    time_offset_enabled = false
+    wins = {
+      enabled = false
+    }
+  }
+  domain_name     = "localdomain"
+  enabled         = true
+  gateway_type    = "default"
+  igmp_snooping   = false
+  internet_access = true
+  ipv6 = {
+    aliases                   = []
+    client_address_assignment = "slaac"
+    interface_type            = "none"
+    pd = {
+      auto_prefixid_enabled = false
+      start                 = "::2"
+      stop                  = "::7d1"
+    }
+    ra = {
+      enabled            = true
+      preferred_lifetime = "4h0m0s"
+      priority           = "high"
+    }
+    setting_preference = "auto"
+  }
+  lte_lan             = true
+  multicast_dns       = true
+  name                = "Home"
+  network_isolation   = false
+  purpose             = "corporate"
+  setting_preference  = "auto"
+  subnet              = "192.168.10.1/24"
+  third_party_gateway = false
+}
+
+resource "unifi_network" "iot_local" {
+  auto_scale = true
+  dhcp_server = {
+    boot = {
+      enabled = false
+    }
+    conflict_checking = true
+    dns = {
+      enabled = false
+    }
+    enabled         = true
+    gateway_enabled = false
+    leasetime       = "24h0m0s"
+    ntp = {
+      enabled = false
+    }
+    start               = "192.168.30.6"
+    stop                = "192.168.30.254"
+    time_offset_enabled = false
+    wins = {
+      enabled = false
+    }
+  }
+  enabled         = true
+  gateway_type    = "default"
+  igmp_snooping   = false
+  internet_access = false
+  ipv6 = {
+    aliases        = []
+    interface_type = "none"
+    pd = {
+      auto_prefixid_enabled = false
+    }
+    ra = {
+      enabled = false
+    }
+    setting_preference = "manual"
+  }
+  lte_lan             = true
+  multicast_dns       = true
+  name                = "IoT Local"
+  network_isolation   = true
+  purpose             = "corporate"
+  setting_preference  = "manual"
+  subnet              = "192.168.30.1/24"
+  third_party_gateway = false
+  vlan                = 3
+}
+
+resource "unifi_wlan" "main" {
+  ap_group = {
+    ids  = [local.unifi_default_ap_group_id]
+    mode = "all"
+  }
+  bss_transition       = true
+  dtim_6e              = 3
+  dtim_mode            = "default"
+  dtim_na              = 3
+  dtim_ng              = 1
+  enabled              = true
+  enhanced_iot         = false
+  fast_roaming_enabled = false
+  group_rekey          = 0
+  hide_ssid            = false
+  hotspot2conf_enabled = false
+  iapp_enabled         = true
+  is_guest             = false
+  l2_isolation         = false
+  mac_filter = {
+    enabled = false
+    policy  = "allow"
+  }
+  minimum_data_rate_2g_kbps      = 1000
+  minimum_data_rate_5g_kbps      = 6000
+  minrate_setting_preference     = "auto"
+  mlo_enabled                    = false
+  multicast_enhance              = false
+  name                           = local.wifi["main"].ssid
+  nas_identifier_type            = "bssid"
+  network_id                     = unifi_network.home.id
+  no2ghz_oui                     = true
+  passphrase_wo                  = local.wifi["main"].passphrase
+  pmf_mode                       = "optional"
+  private_preshared_keys_enabled = false
+  proxy_arp                      = false
+  radius = {
+    mac_auth_enabled = false
+  }
+  roaming_assistant_6e = {
+    enabled = true
+    rssi    = -88
+  }
+  roaming_assistant_na = {
+    enabled = false
+    rssi    = -75
+  }
+  security      = "wpapsk"
+  uapsd         = false
+  user_group_id = local.unifi_default_user_group_id
+  vlan_enabled  = false
+  wlan_band     = "both"
+  wlan_bands    = ["2g", "5g", "6g"]
+  wpa = {
+    enc  = "ccmp"
+    mode = "wpa2"
+  }
+  wpa3 = {
+    enhanced_192 = false
+    fast_roaming = false
+    support      = true
+    transition   = true
+  }
+}
+
+resource "unifi_wlan" "iot" {
+  ap_group = {
+    ids  = [local.unifi_default_ap_group_id]
+    mode = "all"
+  }
+  bss_transition       = true
+  dtim_6e              = 3
+  dtim_mode            = "default"
+  dtim_na              = 3
+  dtim_ng              = 1
+  enabled              = true
+  enhanced_iot         = false
+  fast_roaming_enabled = false
+  group_rekey          = 0
+  hide_ssid            = false
+  hotspot2conf_enabled = false
+  iapp_enabled         = true
+  is_guest             = false
+  l2_isolation         = false
+  mac_filter = {
+    enabled = false
+    policy  = "allow"
+  }
+  minimum_data_rate_2g_kbps      = 1000
+  minimum_data_rate_5g_kbps      = 6000
+  minrate_setting_preference     = "auto"
+  mlo_enabled                    = false
+  multicast_enhance              = false
+  name                           = local.wifi["IoT"].ssid
+  nas_identifier_type            = "bssid"
+  network_id                     = unifi_network.iot_local.id
+  no2ghz_oui                     = true
+  passphrase_wo                  = local.wifi["IoT"].passphrase
+  pmf_mode                       = "optional"
+  private_preshared_keys_enabled = false
+  proxy_arp                      = false
+  radius = {
+    mac_auth_enabled = false
+  }
+  roaming_assistant_6e = {
+    enabled = true
+    rssi    = -88
+  }
+  roaming_assistant_na = {
+    enabled = false
+    rssi    = -75
+  }
+  security      = "wpapsk"
+  uapsd         = false
+  user_group_id = local.unifi_default_user_group_id
+  vlan_enabled  = false
+  wlan_band     = "both"
+  wlan_bands    = ["2g", "5g", "6g"]
+  wpa = {
+    enc  = "ccmp"
+    mode = "wpa2"
+  }
+  wpa3 = {
+    enhanced_192 = false
+    fast_roaming = false
+    support      = true
+    transition   = true
+  }
+}
+
+resource "unifi_firewall_policy" "allow_return_traffic" {
+  action                = "ALLOW"
+  connection_state_type = "ALL"
+  connection_states     = []
+  create_allow_respond  = true
+  description           = ""
+  destination = {
+    iid                     = ""
+    ip_group_id             = ""
+    mac                     = ""
+    match_mac               = false
+    match_opposite_iid      = false
+    match_opposite_ips      = false
+    match_opposite_networks = false
+    match_opposite_ports    = false
+    matching_target         = "ANY"
+    port_group_id           = ""
+    port_matching_type      = "ANY"
+    zone_id                 = unifi_firewall_zone.iot.id
+  }
+  enabled                 = true
+  ip_version              = "BOTH"
+  logging                 = false
+  match_opposite_protocol = false
+  name                    = "Allow Return Traffic"
+  protocol                = "all"
+  schedule = {
+    mode           = "ALWAYS"
+    normalize      = false
+    repeat_on_days = []
+    time = {
+      range = {
+      }
+    }
+  }
+  source = {
+    iid                     = ""
+    ip_group_id             = ""
+    mac                     = ""
+    match_mac               = false
+    match_opposite_iid      = false
+    match_opposite_ips      = false
+    match_opposite_networks = false
+    match_opposite_ports    = false
+    matching_target         = "ANY"
+    port_group_id           = ""
+    port_matching_type      = "ANY"
+    zone_id                 = data.unifi_firewall_zone.internal.id
+  }
+}
