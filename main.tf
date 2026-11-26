@@ -51,6 +51,12 @@ terraform {
       source  = "tailscale/tailscale"
       version = "~> 0.29.2"
     }
+
+    # Pinned exactly: 0.x releases land weekly and may break.
+    unifi = {
+      source  = "ubiquiti-community/unifi"
+      version = "0.65.0"
+    }
   }
 }
 
@@ -87,6 +93,12 @@ ephemeral "onepassword_item" "tailscale" {
   uuid  = "uizpogzldaivzqmki3u3nvvw64"
 }
 
+# boxen-unifi: a local-only Limited Admin, since those can't create API keys.
+ephemeral "onepassword_item" "unifi" {
+  vault = local.op_vault
+  uuid  = "wdxjwifg2nsfv5dd7un3sswwt4"
+}
+
 provider "dnsimple" {
   token   = ephemeral.onepassword_item.dnsimple.credential
   account = ephemeral.onepassword_item.dnsimple.username
@@ -105,6 +117,15 @@ provider "tailscale" {
   tailnet             = "-"
   oauth_client_id     = ephemeral.onepassword_item.tailscale.username
   oauth_client_secret = ephemeral.onepassword_item.tailscale.credential
+}
+
+provider "unifi" {
+  api_url  = "https://192.168.10.1"
+  username = ephemeral.onepassword_item.unifi.username
+  password = ephemeral.onepassword_item.unifi.password
+
+  # The UDR serves a self-signed certificate.
+  allow_insecure = true
 }
 
 data "tailscale_device" "mountain_of_faith" {
