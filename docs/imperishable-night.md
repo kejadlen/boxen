@@ -78,8 +78,10 @@ its data in `/var/lib/<name>`:
 - VictoriaTraces, at `https://traces`, takes OpenTelemetry traces.
   pro-tacts and ketchup send their traces there over the tailnet,
   trusting the Caddy root, rather than sharing a network with
-  VictoriaTraces.
+  VictoriaTraces. So does Claude Code, from the dotfiles' settings.
 - Grafana, at `https://grafana`, reads all three over `observability`.
+  It reads VictoriaTraces twice: as Jaeger to find traces, and with
+  LogsQL to aggregate spans for the Claude Code dashboard.
   Caddy signs users in with `tailscale_auth` and passes the Tailscale
   user as `X-WEBAUTH-USER`, which Grafana's auth proxy takes as a login
   only from the `grafana` subnet. `auto_sign_up` is off, so only

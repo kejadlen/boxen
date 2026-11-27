@@ -71,6 +71,14 @@ let
         access = "proxy";
         url = "http://victoria-traces:10428/select/jaeger";
       }
+      # The Jaeger API only finds traces, so dashboards aggregate spans with LogsQL.
+      {
+        name = "VictoriaTraces LogsQL";
+        type = "victoriametrics-logs-datasource";
+        uid = "victoria-traces-logsql";
+        access = "proxy";
+        url = "http://victoria-traces:10428";
+      }
     ];
   };
 
