@@ -60,8 +60,7 @@ item's top-level fields, so only the sections count.
 
 tofu reads the item through a data source rather than an ephemeral
 resource, because a WLAN's `name` isn't write-only. That puts the whole
-item, passphrases included, in the encrypted state. The import blocks
-build their `name=` IDs from the same values.
+item, passphrases included, in the encrypted state.
 
 Each WLAN sets the passphrase through `passphrase_wo`. Without
 `passphrase_wo_version`, the provider sends the passphrase only when it
@@ -71,8 +70,9 @@ it in 1Password, then set or increment that WLAN's
 
 ## Import a resource
 
-Import networks and WLANs by name, as in `id = "name=Home"`, with a
-WLAN's name read from Hakurei Shrine. The provider recognizes an import
+Import networks and WLANs by name, as in `id = "name=Home"`. Keep a
+WLAN's name out of the repo by building the ID from Hakurei Shrine, as
+in `"name=${nonsensitive(local.wifi["main"].ssid)}"`. The provider recognizes an import
 ID only in the older 24-character hex format and treats anything else as
 a name. Network 11 uses UUIDs, so an import by ID fails with a "not
 found" error for a name that looks like the UUID. Firewall zones and
