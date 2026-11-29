@@ -60,8 +60,8 @@ in
     "--collector.filesystem.mount-points-exclude=^/(dev|proc|run|sys|media|var/lib/containers/storage/.+)($|/)"
   ];
 
-  # `logs` is a tailnet Caddy site, not a host, so the URL outlives
-  # VictoriaLogs moving off lotus-land-story.
+  # `logs` is a tailnet Caddy site, not a host, so the URL survives
+  # VictoriaLogs moving between hosts.
   services.journald.upload = {
     enable = true;
     settings.Upload = {
