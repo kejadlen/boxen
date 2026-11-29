@@ -54,9 +54,9 @@ provider sets `allow_insecure`.
 The SSIDs are treated as somewhat sensitive and stay out of the repo.
 They and the passphrases come from Hakurei Shrine, a Wireless Router
 item in the same vault. Each WLAN has a section, `main`, `guest`, or
-`IoT`, with a "network name" and a "wireless network password" field. The item holds
-nothing else. The 1Password provider doesn't expose a Wireless Router
-item's top-level fields, so only the sections count.
+`IoT`, with a "network name" and a "wireless network password" field.
+The item holds nothing else. The 1Password provider doesn't expose a
+Wireless Router item's top-level fields, so only the sections count.
 
 tofu reads the item through a data source rather than an ephemeral
 resource, because a WLAN's `name` isn't write-only. That puts the whole
@@ -72,11 +72,11 @@ it in 1Password, then set or increment that WLAN's
 
 Import networks and WLANs by name, as in `id = "name=Home"`. Keep a
 WLAN's name out of the repo by building the ID from Hakurei Shrine, as
-in `"name=${nonsensitive(local.wifi["main"].ssid)}"`. The provider recognizes an import
-ID only in the older 24-character hex format and treats anything else as
-a name. Network 11 uses UUIDs, so an import by ID fails with a "not
-found" error for a name that looks like the UUID. Firewall zones and
-policies import by UUID.
+in `"name=${nonsensitive(local.wifi["main"].ssid)}"`. The provider
+recognizes an import ID only in the older 24-character hex format and
+treats anything else as a name. Network 11 uses UUIDs, so an import by
+ID fails with a "not found" error for a name that looks like the UUID.
+Firewall zones and policies import by UUID.
 
 Generate the config with `tofu plan -generate-config-out=<file>`, then
 drop `null` attributes and replace literal IDs with references. The
