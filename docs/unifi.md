@@ -19,6 +19,8 @@ imported.
 - The custom IoT firewall zone, which holds IoT Local and IoT Cloud.
 - The one firewall policy created by hand: Internal to IoT, allow all,
   with its return-traffic twin created automatically.
+- wled-tree's fixed IP, which firmament on mountain-of-faith streams
+  to. The `unifi_client` adopts the existing client.
 
 Zone membership is set on the zone, through `network_ids`, and not on
 each network's `firewall_zone_id`. The provider treats the two as

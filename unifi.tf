@@ -302,6 +302,15 @@ resource "unifi_network" "iot_local" {
   vlan                = 3
 }
 
+# firmament on mountain-of-faith streams to this IP.
+resource "unifi_client" "wled_tree" {
+  mac                    = "c0:cd:d6:3b:b1:e4"
+  name                   = "wled-tree"
+  fixed_ip               = "192.168.30.46"
+  allow_existing         = true
+  skip_forget_on_destroy = true
+}
+
 resource "unifi_wlan" "main" {
   ap_group = {
     ids  = [local.unifi_default_ap_group_id]
