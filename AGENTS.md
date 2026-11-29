@@ -25,4 +25,4 @@
   lands or a plan changes, update the affected tasks' state, order, and
   descriptions along with the docs, so that neither drifts.
 - Commit scope is the directory the change lives in
-  (`lotus-land-story:`).
+  (`imperishable-night:`).
