@@ -1,5 +1,6 @@
 firmament:
     mqtt_password: ENC[AES256_GCM,data:RGrWUfJbwcL2mFjaTJnxTilGr8rtQXXtgaznZ0I/W2o=,iv:/I2u/P/zYRj8yhaHnjKv72F0ryz/qw4z6pFPgm+L15k=,tag:YsXJeacdYhpU/5hfgxpp8A==,type:str]
+    sentry_dsn: ENC[AES256_GCM,data:bNoo8fxuyofr4l06qW9Pfl6uix/X0Fq5jPGEIhR/CSHgw6hsXvR/jd5Y9HRCdFH6AF14ExtAo3qAPkwVWC7dKpml7IGZuxT9Y/R39A91epkZvEEmXi4TizBYZJ2dFoM=,iv:5iBU1Gv5bHXPzWIsWiYaFDKY7Xn3VR9OcLsDcQK8i/E=,tag:m5JlUhRlUY6JVPxE4fp6fA==,type:str]
 pihole:
     password: ENC[AES256_GCM,data:62Yhfskwv+paXoMLpYJu8yr9+o6LLqi5ziotX7yYQ80=,iv:fqJaelLTxKHsv9LQZSLaxvM4ShT/d+B1brc7/bEwFhc=,tag:onlLAzxKnR8PFhXTp0eT6Q==,type:str]
 prusa:
@@ -23,7 +24,7 @@ sops:
             s+CwWUC66oPVs/co2e5gHUqMbDa9pCHh9uQhws3XQCVNjQlZBoMrxQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age15ars55ulrp9hz6r0utvluayrglt40wv0t997njez0y9l3e43cersn6kgh7
-    lastmodified: "2026-11-29T20:05:18Z"
-    mac: ENC[AES256_GCM,data:tFeJyJ4JfVQ0/YwfTyU6Z3q2qcLbEGt5+2g8WpsyxTtSiABcVJR1zJ2sn48xOJldPOLc35xIOUKEB9cZYNqt2VqwC11J4ZACL0Ng7ue0PaAP1jfiTWcIHN0Ek3eO8sdUeFr5of1tEdhmhWRk4ei0+iEw3AMNXtvR11fREk3n9GU=,iv:fw32tdp6qZGKNlWxPyKiFx33aHlIl19G205kWu3K9Q4=,tag:nkyLlLD4pX/fnypxS6HEEw==,type:str]
+    lastmodified: "2026-11-30T04:47:04Z"
+    mac: ENC[AES256_GCM,data:zzfBT8weBrswDK1yoH+KBds5Dg/DUuocu7H6fBy3pNMwOt8b3L/SXvWRizR/kmiHHHZc7ExU6rJQEHBI7mY3TIYIkeC6WtaOAKEa35B737gNhwJF9QV7vjTwQY/oFqA6Ok+XQXkki2pq2bOGYoojltAD6qoA6GQKJvb94MAWIDA=,iv:/kHtxJHS8Myy5wzbbgzX89+wxpGL71hDFdoXG7Fvq/c=,tag:zmCvi7UGrPglub0lMHrXTQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

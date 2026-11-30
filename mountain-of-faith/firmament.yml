@@ -34,6 +34,7 @@
           FIRMAMENT_MQTT_URL: mqtt://{{ broker_ip }}:1883
           FIRMAMENT_MQTT_USERNAME: firmament
           FIRMAMENT_MQTT_PASSWORD: "{{ firmament.mqtt_password }}"
+          SENTRY_DSN: "{{ firmament.sentry_dsn }}"
         volumes:
           - "/mnt/mountain-of-faith/firmament/leds.csv:/data/leds.csv:ro"
         restart_policy: unless-stopped
