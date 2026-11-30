@@ -1,0 +1,46 @@
+# https://github.com/kejadlen/glowdown/tree/main/firmament
+- name: Run firmament
+  tags: firmament
+  hosts: mountain-of-faith
+  become: true
+  tasks:
+
+    # Docker would bind-mount a missing file as an empty directory.
+    - name: Check for the LED map
+      ansible.builtin.stat:
+        path: /mnt/mountain-of-faith/firmament/leds.csv
+      register: firmament_map
+
+    - name: Require the LED map
+      ansible.builtin.assert:
+        that: firmament_map.stat.isreg | default(false)
+        fail_msg: >-
+          Copy the solver's leds.csv to
+          /mnt/mountain-of-faith/firmament/leds.csv before running this play.
+
+    # Docker's bridge network can't use MagicDNS, so the container gets the IP.
+    - name: Resolve Home Assistant's tailnet address
+      ansible.builtin.command: getent ahostsv4 homeassistant-5119
+      register: firmament_broker
+      changed_when: false
+
+    - name: Run the firmament container
+      community.docker.docker_container:
+        name: firmament
+        image: ghcr.io/kejadlen/glowdown/firmament-server:{{ version }}
+        env:
+          # Pinned by unifi_client.wled_tree in unifi.tf.
+          FIRMAMENT_WLED_HOST: 192.168.30.46
+          FIRMAMENT_MQTT_URL: mqtt://{{ broker_ip }}:1883
+          FIRMAMENT_MQTT_USERNAME: firmament
+          FIRMAMENT_MQTT_PASSWORD: "{{ firmament.mqtt_password }}"
+        volumes:
+          - "/mnt/mountain-of-faith/firmament/leds.csv:/data/leds.csv:ro"
+        restart_policy: unless-stopped
+        state: started
+      vars:
+        version: 2026-11-29-1931-f34aa06
+        broker_ip: "{{ firmament_broker.stdout_lines[0].split()[0] }}"
+      no_log: true
+
+# vim: ft=yaml.ansible

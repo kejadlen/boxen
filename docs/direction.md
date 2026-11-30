@@ -50,8 +50,9 @@ running when the hosts it watches go down. Home runs what's about the
 home, such as Home Assistant, pihole, BirdNET-Pi, and syncthing, plus
 the storage-heavy media that's planned for lolk. At home,
 mountain-of-faith is the network box. It runs pihole, the blackbox
-probes, NUT for the UPS, and exporters that poll other devices on the
-LAN. lolk is the data box. It holds storage, backups, syncthing, and
+probes, NUT for the UPS, exporters that poll other devices on the LAN,
+and firmament, which plays light effects on the tree. lolk is the
+data box. It holds storage, backups, syncthing, and
 media. When a home service
 needs a public site, the Linode's Caddy serves it and proxies to home
 over the tailnet, as `birbs.chislan.family` does, so the home network
@@ -89,7 +90,7 @@ The following table lists each host and where it's headed:
 |---|---|---|
 | imperishable-night | Linode, NixOS | Runs the services [moved from lotus-land-story](imperishable-night/2026-10-16-migrating-from-lotus-land-story.md), including observability |
 | legacy-of-lunatic-kingdom | Home NAS, Debian trixie, Quadlet, Ansible | [Reinstalls with NixOS](legacy-of-lunatic-kingdom/2026-11-01-migrating-to-nixos.md), then runs immich and jellyfin |
-| mountain-of-faith | Raspberry Pi running pihole, probes, exporters, and NUT, Docker, Ansible | Stays on Ansible |
+| mountain-of-faith | Raspberry Pi running pihole, probes, exporters, NUT, and firmament, Docker, Ansible | Stays on Ansible |
 | hopeless-masquerade | Raspberry Pi running BirdNET-Pi, Ansible | Stays on Ansible |
 | double-dealing-character | Brume 2 exit node, configured by hand | Stays hand-configured |
 

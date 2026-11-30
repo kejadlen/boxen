@@ -392,5 +392,6 @@
       no_log: true
 
 - import_playbook: ups.yml
+- import_playbook: firmament.yml
 
 # vim: ft=yaml.ansible

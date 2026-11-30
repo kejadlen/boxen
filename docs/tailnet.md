@@ -152,7 +152,7 @@ The target policy identifies devices as follows:
 | Servers | lolk, imperishable-night, mountain-of-faith | `tag:server` |
 | Sites | The nodes caddy-tailscale registers per private site | `tag:site` |
 | BirdNET-Pi | hopeless-masquerade | `tag:birdnet` |
-| Home Assistant | home-assistant-5119 | Not decided |
+| Home Assistant | homeassistant-5119 | Not decided |
 
 Devices that report no OS fail `posture:mac` rather than pass it.
 
@@ -174,6 +174,9 @@ Servers reach each other on the following ports:
 | 9115 | blackbox-exporter on mountain-of-faith |
 | 9130 | unpoller on mountain-of-faith |
 | 10009 | Prusa exporter |
+
+mountain-of-faith also reaches Home Assistant on 1883, the MQTT broker
+that firmament takes commands from.
 
 A future grant would let your phone reach Rex on your Mac, from the
 owner with an iOS posture.
