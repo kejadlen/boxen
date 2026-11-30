@@ -40,7 +40,7 @@
         restart_policy: unless-stopped
         state: started
       vars:
-        version: 2026-11-29-1931-f34aa06
+        version: 2026-11-30-0504-f2ba6ff
         broker_ip: "{{ firmament_broker.stdout_lines[0].split()[0] }}"
       no_log: true
 
