@@ -322,6 +322,15 @@ resource "unifi_client" "mountain_of_faith" {
   skip_forget_on_destroy = true
 }
 
+# The JetKVM publishes to Home Assistant's MQTT broker on this IP.
+resource "unifi_client" "home_assistant" {
+  mac                    = "20:f8:3b:03:81:c7"
+  name                   = "home-assistant"
+  fixed_ip               = "192.168.10.173"
+  allow_existing         = true
+  skip_forget_on_destroy = true
+}
+
 resource "unifi_wlan" "main" {
   ap_group = {
     ids  = [local.unifi_default_ap_group_id]
@@ -516,6 +525,25 @@ resource "unifi_firewall_policy" "iot_to_pihole" {
     ips                = [unifi_client.mountain_of_faith.fixed_ip]
     matching_target    = "IP"
     port               = "53"
+    port_matching_type = "SPECIFIC"
+    zone_id            = data.unifi_firewall_zone.internal.id
+  }
+}
+
+resource "unifi_firewall_policy" "jetkvm_to_mqtt" {
+  action               = "ALLOW"
+  create_allow_respond = true
+  name                 = "JetKVM to Home Assistant MQTT"
+  protocol             = "tcp"
+  source = {
+    client_macs     = ["30:52:53:13:52:fe"] # JetKVM Mini W
+    matching_target = "CLIENT"
+    zone_id         = unifi_firewall_zone.iot.id
+  }
+  destination = {
+    ips                = [unifi_client.home_assistant.fixed_ip]
+    matching_target    = "IP"
+    port               = "1883"
     port_matching_type = "SPECIFIC"
     zone_id            = data.unifi_firewall_zone.internal.id
   }

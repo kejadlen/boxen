@@ -21,9 +21,12 @@ imported.
   automatically:
   - Internal to IoT, allow all.
   - IoT to pi-hole on mountain-of-faith, on TCP and UDP 53.
-- Fixed IPs for wled-tree, which firmament on mountain-of-faith streams
-  to, and for mountain-of-faith. Each `unifi_client` adopts the existing
-  client.
+  - The JetKVM, matched by MAC, to Home Assistant's MQTT broker on TCP
+    1883. The JetKVM's firmware publishes its state there.
+- Fixed IPs for the clients that other config points at: wled-tree,
+  which firmament on mountain-of-faith streams to; mountain-of-faith,
+  for IoT DNS; and Home Assistant, for the JetKVM's policy. Each
+  `unifi_client` adopts the existing client.
 
 Zone membership is set on the zone, through `network_ids`, and not on
 each network's `firewall_zone_id`. The provider treats the two as
