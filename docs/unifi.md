@@ -17,15 +17,27 @@ imported.
 - The main, guest, and IoT WLANs. The guest WLAN is on the Home
   network; the Guest network has no WLAN.
 - The custom IoT firewall zone, which holds IoT Local and IoT Cloud.
-- The one firewall policy created by hand: Internal to IoT, allow all,
-  with its return-traffic twin created automatically.
-- wled-tree's fixed IP, which firmament on mountain-of-faith streams
-  to. The `unifi_client` adopts the existing client.
+- The custom firewall policies, each with a return-traffic twin created
+  automatically:
+  - Internal to IoT, allow all.
+  - IoT to pi-hole on mountain-of-faith, on TCP and UDP 53.
+- Fixed IPs for wled-tree, which firmament on mountain-of-faith streams
+  to, and for mountain-of-faith. Each `unifi_client` adopts the existing
+  client.
 
 Zone membership is set on the zone, through `network_ids`, and not on
 each network's `firewall_zone_id`. The provider treats the two as
 competing owners of the same fact, and setting both makes plans flip
 between them.
+
+## IoT DNS
+
+The IoT networks' DHCP hands out pi-hole on mountain-of-faith as the
+only DNS server. There's no fallback, because clients spread queries
+across every server they're given, and a fallback would let some of
+them skip blocking. When pi-hole is down, IoT devices can't resolve
+names. pi-hole answers them because its listening mode is `all`, set in
+`mountain-of-faith/main.yml`.
 
 ## What stays in the UI
 

@@ -158,7 +158,8 @@ resource "unifi_network" "iot_cloud" {
     }
     conflict_checking = true
     dns = {
-      enabled = false
+      enabled = true
+      servers = [unifi_client.mountain_of_faith.fixed_ip]
     }
     enabled         = true
     gateway_enabled = false
@@ -261,7 +262,8 @@ resource "unifi_network" "iot_local" {
     }
     conflict_checking = true
     dns = {
-      enabled = false
+      enabled = true
+      servers = [unifi_client.mountain_of_faith.fixed_ip]
     }
     enabled         = true
     gateway_enabled = false
@@ -307,6 +309,15 @@ resource "unifi_client" "wled_tree" {
   mac                    = "c0:cd:d6:3b:b1:e4"
   name                   = "wled-tree"
   fixed_ip               = "192.168.30.46"
+  allow_existing         = true
+  skip_forget_on_destroy = true
+}
+
+# The IoT networks' DHCP hands out pi-hole on this IP as their DNS server.
+resource "unifi_client" "mountain_of_faith" {
+  mac                    = "e4:5f:01:a3:22:a7"
+  name                   = "mountain-of-faith"
+  fixed_ip               = "192.168.10.78"
   allow_existing         = true
   skip_forget_on_destroy = true
 }
@@ -489,5 +500,23 @@ resource "unifi_firewall_policy" "allow_return_traffic" {
     port_group_id           = ""
     port_matching_type      = "ANY"
     zone_id                 = data.unifi_firewall_zone.internal.id
+  }
+}
+
+resource "unifi_firewall_policy" "iot_to_pihole" {
+  action               = "ALLOW"
+  create_allow_respond = true
+  name                 = "IoT to pi-hole DNS"
+  protocol             = "tcp_udp"
+  source = {
+    matching_target = "ANY"
+    zone_id         = unifi_firewall_zone.iot.id
+  }
+  destination = {
+    ips                = [unifi_client.mountain_of_faith.fixed_ip]
+    matching_target    = "IP"
+    port               = "53"
+    port_matching_type = "SPECIFIC"
+    zone_id            = data.unifi_firewall_zone.internal.id
   }
 }
