@@ -21,6 +21,53 @@ names no deadline, and the stopgaps it accepts are RSA-3072 and P-384.
 
 [filippo]: https://words.filippo.io/nsa-advisory/
 
+## A second reading
+
+[Symbolic Software's response][symbolic] reads the same announcements
+more conservatively. The joint statement says that AI companies disclosed
+discoveries affecting deployed cryptography, and also that these don't
+"present an immediate and widespread threat". It names no primitive,
+parameter set, or attack cost. The NSA's technical advisory still
+accepts P-384 and RSA-3072 under CNSA 1.0, and the NSA's preference for
+P-384 over 256-bit curves dates from 2021, when the stated reason was
+interoperability. Symbolic finds no evidence in the documents of an
+advance against the elliptic-curve discrete logarithm problem, and
+wouldn't revise Ed25519's classical security. The UK's NCSC said on
+1 December that Anthropic's recently published lattice cryptanalysis
+result has prohibitive practical costs, and it reaffirmed ML-KEM and
+ML-DSA.
+
+The two readings agree on what to do first: harvest-now-decrypt-later is
+the reason to move key exchange now, whatever the attack turns out to
+be. They differ on signatures. Filippo's reading makes P-384 a sensible
+stopgap. Symbolic's reading gives no reason to leave 256-bit curves for
+signatures before post-quantum ones are ready. The outcome below holds
+under either reading, because its P-384 steps are optional or come free
+with other work.
+
+Symbolic's recommendations add the following points that bear on boxen:
+
+- **Prefer hybrid key establishment.** The classical half hedges against
+  a weakness in the newer post-quantum half. age's `age1pq1…`
+  recipients, OpenSSH's `mlkem768x25519-sha256`, Go's X25519MLKEM768,
+  and Tailscale's ML-KEM handshake are all hybrids.
+- **Measure what's negotiated, not one handshake.** A successful hybrid
+  handshake shows only that one client and server negotiated it. Other
+  clients can still fall back to classical key exchange.
+- **Response time is the variable you control.** Post-quantum algorithms
+  defend against known quantum attacks, not against mathematical
+  discovery in general. For boxen, that time is how quickly the
+  committed secrets can be rotated. The list of still-valid secrets in
+  the open questions is what sets it.
+- **Don't add vulnerabilities while migrating.** Use upstream
+  constructions in maintained tools rather than anything bespoke. Every
+  fix below does.
+- **Leave symmetric cryptography alone.** AES-256 stays a conservative
+  choice, which covers OpenTofu state and restic's repository
+  encryption.
+
+[symbolic]: https://symbolic.software/blog/2026-12-02-post-quantum-transition/
+
 ## Inventory
 
 The following table lists each place a 256-bit curve protects
@@ -135,11 +182,13 @@ unset ([release notes][go1.24]). No Caddyfile here sets curves, and
 Caddy 2.11.7 should be built with Go 1.24 or later. So Caddy should
 already offer hybrid key exchange to clients that support it. One handshake from a
 current browser or `openssl s_client` against a public site would
-confirm it.
+confirm that Caddy offers it. It wouldn't show how many clients use it.
+Seeing that would need Caddy to log the negotiated group, and public
+sites carry nothing harvestable enough to justify that.
 
 Leaf certificates use Caddy's default key type. Setting `key_type p384`
 is a one-line stopgap if the advisory's signature concern turns out to
-be urgent.
+be urgent. Under Symbolic's reading it isn't.
 
 [go1.24]: https://go.dev/doc/go1.24#cryptotlspkgcryptotls
 
