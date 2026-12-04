@@ -68,6 +68,23 @@ Symbolic's recommendations add the following points that bear on boxen:
 
 [symbolic]: https://symbolic.software/blog/2026-12-02-post-quantum-transition/
 
+[Soatok][soatok] comes down between the two. Filippo's conclusion about
+256-bit curves "is not a consensus opinion of the cryptography
+community", although other notable cryptographers share it. The experts
+do agree that moving to ML-KEM and ML-DSA should be a top priority, and
+Soatok's advice is to do it "calmly but deliberately", whichever reading
+is right. Soatok also defers to assessments of Anthropic's lattice
+result by CIRG and Trail of Bits. Both say to continue the transition,
+and CIRG adds that the attack "falls far short of compromising the
+current NIST standards". On hybrids, Soatok calls hybrid KEMs optional
+and says hybrid or composite signatures aren't worth adding complexity
+for, unless a tool already uses them. [isitpostquantum][isitpq] tracks
+which software supports post-quantum algorithms, which may help with the
+version questions below.
+
+[soatok]: https://soatok.blog/2026/12/02/rumors-will-metastasize/
+[isitpq]: https://github.com/hannob/isitpostquantum
+
 ## Inventory
 
 The following table lists each place a 256-bit curve protects
@@ -150,6 +167,9 @@ requires the following:
 - Support at GitHub and on quire's host for any key used there.
 
 Authentication isn't harvestable, so this can wait for 1Password.
+`ssh-mldsa44-ed25519` is a hybrid signature, which Soatok advises against
+adopting for its own sake. OpenSSH offers it as its post-quantum key
+type, though, so using it adds no complexity that boxen builds itself.
 
 [openssh-10.0]: https://www.openssh.org/txt/release-10.0
 [openssh-10.6]: https://www.openssh.org/txt/release-10.6
