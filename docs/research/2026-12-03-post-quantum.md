@@ -171,9 +171,20 @@ Authentication isn't harvestable, so this can wait for 1Password.
 adopting for its own sake. OpenSSH offers it as its post-quantum key
 type, though, so using it adds no complexity that boxen builds itself.
 
+GitHub's side is covered by a [post on bauer.codes][bauer]. GitHub has
+offered `mlkem768x25519-sha256` since 22 September 2026, so pushes from
+a current client already use hybrid key exchange. GitHub offers no
+post-quantum authentication, and the post's stopgap for user keys is
+RSA-3072 or P-384. That stopgap follows Filippo's reading. Under
+Symbolic's reading, an Ed25519 key can wait for `ssh-mldsa44-ed25519`
+like the others. To see what a session negotiated, run `ssh -v -o
+ControlPath=none -T git@github.com` and look for the `kex: algorithm`
+and `Server accepts key` lines.
+
 [openssh-10.0]: https://www.openssh.org/txt/release-10.0
 [openssh-10.6]: https://www.openssh.org/txt/release-10.6
 [1p-request]: https://www.1password.community/developers-69/feature-request-post-quantum-ssh-key-support-ml-dsa-26388
+[bauer]: https://bauer.codes/post/2026/12/post-quantum-github-ssh/
 
 ## Caddy's internal root CA
 
