@@ -8,7 +8,7 @@ locals {
 # ephemeral, since a WLAN's name can't be write-only; the item lands in state.
 data "onepassword_item" "wifi" {
   vault = local.op_vault
-  uuid  = "qdfwzwjj3droram2bez5efqfli"
+  title = "Hakurei Shrine"
 }
 
 # Without passphrase_wo_version, a passphrase is sent only when a WLAN is

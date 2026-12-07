@@ -64,39 +64,35 @@ provider "onepassword" {
   account = "alydipha.1password.com"
 }
 
-# Items are looked up by UUID: lookups by title fail with SDK return code -4.
+# The provider takes a vault only by UUID.
 locals {
   op_vault = "hpvuefukftjzxq2zy3zoeri2my"
 }
 
-# boxen-dnsimple
 ephemeral "onepassword_item" "dnsimple" {
   vault = local.op_vault
-  uuid  = "ehtyzzvmiq4xusxr7zftyi3a5e"
+  title = "boxen-dnsimple"
 }
 
-# boxen-linode
 ephemeral "onepassword_item" "linode" {
   vault = local.op_vault
-  uuid  = "jkchzchszcthjn42ags4nxe4ve"
+  title = "boxen-linode"
 }
 
-# boxen-pihole
 ephemeral "onepassword_item" "pihole" {
   vault = local.op_vault
-  uuid  = "2gz25tvkxp67qazbxf5gxf5os4"
+  title = "boxen-pihole"
 }
 
-# boxen-tailscale
 ephemeral "onepassword_item" "tailscale" {
   vault = local.op_vault
-  uuid  = "uizpogzldaivzqmki3u3nvvw64"
+  title = "boxen-tailscale"
 }
 
-# boxen-unifi: a local-only Limited Admin, since those can't create API keys.
+# A local-only Limited Admin, since those can't create API keys.
 ephemeral "onepassword_item" "unifi" {
   vault = local.op_vault
-  uuid  = "wdxjwifg2nsfv5dd7un3sswwt4"
+  title = "boxen-unifi"
 }
 
 provider "dnsimple" {
