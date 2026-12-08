@@ -12,7 +12,7 @@ let
   versions = {
     grafana = "12.4.3";
     victoria-logs = "v1.44.0";
-    victoria-metrics = "v1.157.0";
+    victoria-metrics = "v1.158.0";
     victoria-traces = "v0.9.0";
   };
 
