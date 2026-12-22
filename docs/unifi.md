@@ -25,8 +25,9 @@ imported.
     1883. The JetKVM's firmware publishes its state there.
 - Fixed IPs for the clients that other config points at: wled-tree,
   which firmament on mountain-of-faith streams to; mountain-of-faith,
-  for IoT DNS; and Home Assistant, for the JetKVM's policy. Each
-  `unifi_client` adopts the existing client.
+  for IoT DNS; Home Assistant, for the JetKVM's policy; and lolk, for
+  the ESPHome add-on's remote builder. Each `unifi_client` adopts the
+  existing client.
 
 Zone membership is set on the zone, through `network_ids`, and not on
 each network's `firewall_zone_id`. The provider treats the two as

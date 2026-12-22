@@ -331,6 +331,15 @@ resource "unifi_client" "home_assistant" {
   skip_forget_on_destroy = true
 }
 
+# Home Assistant's ESPHome add-on pairs with the remote builder on this IP.
+resource "unifi_client" "legacy_of_lunatic_kingdom" {
+  mac                    = "78:55:36:01:13:c4"
+  name                   = "legacy-of-lunatic-kingdom"
+  fixed_ip               = "192.168.10.11"
+  allow_existing         = true
+  skip_forget_on_destroy = true
+}
+
 resource "unifi_wlan" "main" {
   ap_group = {
     ids  = [local.unifi_default_ap_group_id]
