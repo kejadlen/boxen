@@ -91,6 +91,7 @@ Each piece of lolk's Ansible configuration has a NixOS counterpart:
 | Today | On NixOS |
 |---|---|
 | Caddy as a Quadlet unit (`caddy.yml`) | An `oci-containers` container, as on imperishable-night, keeping the 1 GB memory cap and `:2019` metrics port |
+| The ESPHome remote builder as a Quadlet unit (`esphome.yml`) | An `oci-containers` container with the same image, volumes, `:6055` port, and 4 GB memory cap. Keep `/mnt/data/esphome/config` so the pairing survives |
 | syncthing from the Debian package | `services.syncthing`, with its data under `/mnt/data/syncthing` |
 | restic's sftp-only user (`main.yml`) | `users.users.restic` and a `Match User restic` block in `services.openssh` |
 | node-exporter with the systemd and apt collectors | `services.prometheus.exporters.node`; the apt collector goes away with apt |

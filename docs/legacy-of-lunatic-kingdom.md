@@ -3,7 +3,8 @@
 The NAS — "lolk" for short. A Beelink ME mini with three 2 TB NVMe
 drives in RAID5, running Debian trixie on the tailnet. It hosts the
 servers' restic repository and syncthing data, and is growing into
-running services: caddy today, immich and jellyfin planned.
+running services: caddy and an ESPHome builder today, immich and
+jellyfin planned.
 
 For first-time setup, see the [bootstrap README][readme]. lolk is
 [moving to NixOS](legacy-of-lunatic-kingdom/2026-11-01-migrating-to-nixos.md)
@@ -52,6 +53,7 @@ can scrape caddy's metrics endpoint.
 | Service | How it runs | Defined by |
 |---|---|---|
 | caddy | Quadlet container | [caddy.yml][caddy] |
+| ESPHome remote builder | Quadlet container | [esphome.yml][esphome] |
 | syncthing | Debian package, `syncthing@syncthing.service` | [syncthing.yml][syncthing] |
 | restic repository | sftp-only `restic` user | [main.yml][main] |
 | node-exporter | Debian package, with apt and systemd collectors | [main.yml][main] |
@@ -60,11 +62,36 @@ can scrape caddy's metrics endpoint.
 | tailscale | Debian package | [tailscale.yml][tailscale] |
 
 [caddy]: ../legacy-of-lunatic-kingdom/caddy.yml
+[esphome]: ../legacy-of-lunatic-kingdom/esphome.yml
 [syncthing]: ../playbooks/syncthing.yml
 [main]: ../legacy-of-lunatic-kingdom/main.yml
 [journal]: ../playbooks/journal-upload.yml
 [upgrades]: ../playbooks/unattended-upgrades.yml
 [tailscale]: ../playbooks/tailscale.yml
+
+## ESPHome remote builder
+
+Home Assistant's ESPHome add-on hands its firmware compiles to lolk
+over ESPHome's [remote build][remote-build] peer link. lolk runs the
+headless builder (`--remote-build-only`), which listens on TCP `:6055`
+and serves no dashboard. The builder only compiles: the add-on uploads a
+config bundle, downloads the firmware, and flashes the device itself, so
+lolk never connects to the ESP devices.
+
+The add-on doesn't advertise over mDNS, so pairing is manual. On first
+start, the builder logs a fingerprint and a one-time pairing key to the
+journal. In the add-on, go to **Pair with a build server**, enter
+`192.168.10.11` (lolk's fixed IP in [`unifi.tf`](../unifi.tf)), port
+6055, and the key, then check that both sides show the same
+fingerprint. Pairing by the tailnet hostname couldn't reach the
+builder from the add-on. The builder's identity lives in
+`/mnt/data/esphome/config`, and wiping that directory means pairing
+again. PlatformIO toolchains are cached in `/mnt/data/esphome/cache`.
+
+The builder compiles with its own ESPHome version, so
+`versions.esphome` in `host_vars` should match the add-on's version.
+
+[remote-build]: https://github.com/esphome/device-builder#remote-build
 
 ## Observability
 

@@ -1,0 +1,60 @@
+# https://github.com/esphome/device-builder#remote-build
+- name: Set up the ESPHome remote builder
+  tags: esphome
+  hosts: legacy-of-lunatic-kingdom
+  become: true
+  tasks:
+
+    - name: Make ESPHome directories
+      ansible.builtin.file:
+        path: "{{ (data_dir, 'esphome', item) | path_join }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - config
+        - cache
+
+    - name: Set up ESPHome container unit
+      vars:
+        version: "{{ versions.esphome }}"
+      ansible.builtin.copy:
+        content: |
+          [Unit]
+          Description=ESPHome remote builder
+
+          [Container]
+          ContainerName=esphome
+          Image=ghcr.io/esphome/esphome:{{ version }}
+          Exec=dashboard --remote-build-only /config
+          # The image's healthcheck polls the dashboard on :6052, which
+          # remote-build-only mode doesn't serve.
+          HealthCmd=none
+          PublishPort=6055:6055
+          Volume={{ data_dir }}/esphome/config:/config
+          Volume={{ data_dir }}/esphome/cache:/cache
+
+          [Service]
+          TimeoutStartSec=900
+          MemoryMax=4G
+
+          [Install]
+          WantedBy=multi-user.target
+        dest: /etc/containers/systemd/esphome.container
+        mode: "0644"
+      notify: Restart esphome
+
+    - name: Enable and start ESPHome
+      ansible.builtin.systemd:
+        name: esphome.service
+        enabled: true
+        state: started
+        daemon_reload: true
+
+  handlers:
+    - name: Restart esphome
+      ansible.builtin.systemd:
+        name: esphome.service
+        state: restarted
+        daemon_reload: true
+
+# vim: ft=yaml.ansible
