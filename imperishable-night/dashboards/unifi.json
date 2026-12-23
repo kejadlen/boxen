@@ -241,7 +241,7 @@
     {
       "type": "timeseries",
       "title": "Channel utilization",
-      "description": "Airtime in use on each radio. unpoller doesn't report the UDR's radios, so only the U6 Extender shows. The extender's 5 GHz radio also carries its wireless backhaul to the UDR.",
+      "description": "Airtime in use on each radio. The extender's 5 GHz radio also carries its wireless backhaul to the UDR.",
       "datasource": {
         "type": "victoriametrics-metrics-datasource",
         "uid": "P4169E866C3094E38"
@@ -318,7 +318,7 @@
     {
       "type": "timeseries",
       "title": "Stations per radio",
-      "description": "Clients on each radio. Like utilization, the UDR's radios are missing.",
+      "description": "Clients on each radio.",
       "datasource": {
         "type": "victoriametrics-metrics-datasource",
         "uid": "P4169E866C3094E38"

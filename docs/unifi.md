@@ -62,8 +62,9 @@ unpoller on mountain-of-faith polls the UDR, and VictoriaMetrics scrapes
 it every minute. The UniFi dashboard, in
 [`imperishable-night/dashboards/unifi.json`](../imperishable-night/dashboards/unifi.json),
 sets the UDR's WAN probes beside per-radio and per-client Wi-Fi stats,
-to tell a Wi-Fi problem from an internet one. unpoller v5.9.4 reports no
-radio stats for the UDR itself, only for the U6 Extender. The U6
+to tell a Wi-Fi problem from an internet one. The UDR's own radio stats
+start at the bump to unpoller v5.13.6; v5.9.4 reported only the U6
+Extender's. The U6
 Extender has no Ethernet port, so it meshes to the UDR on its 5 GHz
 radio, and that radio carries both backhaul and clients.
 
