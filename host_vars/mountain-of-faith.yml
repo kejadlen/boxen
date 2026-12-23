@@ -4,6 +4,6 @@ versions:
   # renovate: packageName=pihole/pihole
   pihole: 2026.10.1
   # renovate: packageName=pubeldev/prusa_exporter
-  prusa_exporter: 2.0.0-rc1
+  prusa_exporter: 2.0.0
   # renovate: packageName=ghcr.io/unpoller/unpoller
   unpoller: v5.13.6
