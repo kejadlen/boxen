@@ -68,6 +68,13 @@ Extender's. The U6
 Extender has no Ethernet port, so it meshes to the UDR on its 5 GHz
 radio, and that radio carries both backhaul and clients.
 
+Its Roaming row follows the clients that roamed most over the range: a
+timeline of which AP each is on, colored by signal, above their roams
+over time. That shows a client bouncing between the UDR and the U6
+Extender, and the signal it bounced at. With polls a minute apart, a
+bounce shorter than that can go unseen; the roam counter still counts
+it.
+
 For drilling into one AP or client, the Client Insights and UAP Insights
 dashboards are vendored from [unpoller/dashboards][unpoller-dashboards]'
 `v2.0.0/` Prometheus exports, as
