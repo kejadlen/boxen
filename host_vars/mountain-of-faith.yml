@@ -1,0 +1,5 @@
+versions:
+  firmament: 2026-11-30-0504-f2ba6ff
+  pihole: 2026.10.1
+  prusa_exporter: 2.0.0-rc1
+  unpoller: v5.13.6

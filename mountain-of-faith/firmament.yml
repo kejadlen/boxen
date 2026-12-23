@@ -27,7 +27,7 @@
     - name: Run the firmament container
       community.docker.docker_container:
         name: firmament
-        image: ghcr.io/kejadlen/glowdown/firmament-server:{{ version }}
+        image: ghcr.io/kejadlen/glowdown/firmament-server:{{ versions.firmament }}
         env:
           # Pinned by unifi_client.wled_tree in unifi.tf.
           FIRMAMENT_WLED_HOST: 192.168.30.46
@@ -40,7 +40,6 @@
         restart_policy: unless-stopped
         state: started
       vars:
-        version: 2026-11-30-0504-f2ba6ff
         broker_ip: "{{ firmament_broker.stdout_lines[0].split()[0] }}"
       no_log: true
 

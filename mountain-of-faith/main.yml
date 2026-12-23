@@ -131,15 +131,13 @@
 - name: Run Pi-Hole
   tags: pihole
   hosts: mountain-of-faith
-  vars:
-    version: 2026.10.1
   tasks:
 
     - name: Run the Pi-Hole container
       become: true
       community.docker.docker_container:
         name: pihole
-        image: pihole/pihole:{{ version }}
+        image: pihole/pihole:{{ versions.pihole }}
         ports:
           - "53:53/tcp"
           - "53:53/udp"
@@ -317,8 +315,6 @@
   tags: prusa-exporter
   hosts: mountain-of-faith
   become: true
-  vars:
-    version: 2.0.0-rc1
   tasks:
 
     - name: Create Prusa Exporter config directory
@@ -340,7 +336,7 @@
     - name: Run the Prusa Exporter container
       community.docker.docker_container:
         name: prusa-exporter
-        image: pubeldev/prusa_exporter:{{ version }}
+        image: pubeldev/prusa_exporter:{{ versions.prusa_exporter }}
         ports:
           - "10009:10009/tcp"
           - "8514:8514/udp"
@@ -371,14 +367,12 @@
   tags: unpoller
   hosts: mountain-of-faith
   become: true
-  vars:
-    version: v5.13.6
   tasks:
 
     - name: Run the unpoller container
       community.docker.docker_container:
         name: unpoller
-        image: ghcr.io/unpoller/unpoller:{{ version }}
+        image: ghcr.io/unpoller/unpoller:{{ versions.unpoller }}
         ports:
           - "9130:9130/tcp"
         env:
