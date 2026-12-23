@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Container image tags pinned in a host's versions map",
+      "managerFilePatterns": ["/^host_vars/mountain-of-faith\\.yml$/"],
+      "matchStrings": [
+        "# renovate: packageName=(?<packageName>\\S+)\\n\\s*(?<depName>\\w+): (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "semanticCommits": "disabled",
+  "commitMessagePrefix": "{{{depName}}}:",
+  "commitMessageAction": "",
+  "commitMessageTopic": "",
+  "commitMessageExtra": "{{{newValue}}}",
+  "packageRules": [
+    {
+      "description": "Tags are <date>-<time>-<sha>",
+      "matchPackageNames": ["ghcr.io/kejadlen/glowdown/firmament-server"],
+      "versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})-(?<build>\\d{4})-[0-9a-f]+$"
+    },
+    {
+      "description": "Docker versioning reads -rc1 as a variant and would never offer 2.0.0",
+      "matchPackageNames": ["pubeldev/prusa_exporter"],
+      "versioning": "semver"
+    }
+  ]
+}

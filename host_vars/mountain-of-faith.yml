@@ -1,5 +1,9 @@
 versions:
+  # renovate: packageName=ghcr.io/kejadlen/glowdown/firmament-server
   firmament: 2026-11-30-0504-f2ba6ff
+  # renovate: packageName=pihole/pihole
   pihole: 2026.10.1
+  # renovate: packageName=pubeldev/prusa_exporter
   prusa_exporter: 2.0.0-rc1
+  # renovate: packageName=ghcr.io/unpoller/unpoller
   unpoller: v5.13.6
