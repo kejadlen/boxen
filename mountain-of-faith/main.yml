@@ -372,7 +372,7 @@
   hosts: mountain-of-faith
   become: true
   vars:
-    version: v5.9.4
+    version: v5.13.6
   tasks:
 
     - name: Run the unpoller container
