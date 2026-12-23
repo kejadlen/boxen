@@ -68,6 +68,19 @@ Extender's. The U6
 Extender has no Ethernet port, so it meshes to the UDR on its 5 GHz
 radio, and that radio carries both backhaul and clients.
 
+For drilling into one AP or client, the Client Insights and UAP Insights
+dashboards are vendored from [unpoller/dashboards][unpoller-dashboards]'
+`v2.0.0/` Prometheus exports, as
+`imperishable-night/dashboards/unpoller-*.json`. Their exports take the
+datasource as an import-time input, which file provisioning doesn't
+fill, so each carries a hidden `DS_PROMETHEUS` datasource variable
+instead. UAP Insights drops its clock panel, whose plugin isn't
+installed. To update one, re-export from upstream and redo both changes.
+The other upstream dashboards are left out because they lean on DPI,
+which unpoller doesn't collect here, or on stats the UDR doesn't report.
+
+[unpoller-dashboards]: https://github.com/unpoller/dashboards
+
 ## Credentials
 
 The provider logs in as `boxen-unifi`, a local-only Limited Admin with
