@@ -186,7 +186,7 @@
             "uid": "P4169E866C3094E38"
           },
           "editorMode": "code",
-          "expr": "sum(increase(unpoller_site_intenet_drops_total[$__rate_interval]))",
+          "expr": "sum(increase(unpoller_site_internet_drops_total[$__rate_interval]))",
           "legendFormat": "drops",
           "refId": "A",
           "range": true,
