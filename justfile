@@ -26,6 +26,7 @@ lint:
     nixfmt --check $(jj file list 'glob:**/*.nix') || status=1
     tofu fmt -check $(jj file list 'glob:**/*.tf') || status=1
     ansible-lint || status=1
+    renovate-config-validator --strict || status=1
     # Templates are Jinja, not shell, until Ansible renders them.
     shellcheck $(jj file list 'glob:"**/*.sh" ~ glob:"**/templates/**"' bin/record-deploy bin/tofu-state-key) || status=1
     exit "$status"
