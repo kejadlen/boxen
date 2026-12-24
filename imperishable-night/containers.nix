@@ -9,15 +9,24 @@ let
   subnets = import ./subnets.nix;
 
   versions = {
+    # renovate: packageName=docker.io/authelia/authelia
     authelia = "4.39.28";
+    # renovate: packageName=lscr.io/linuxserver/calibre-web
     calibre-web = "0.6.26-ls383";
+    # renovate: packageName=docker.io/superseriousbusiness/gotosocial
     gotosocial = "0.22.3";
+    # renovate: packageName=ghcr.io/sysadminsmedia/homebox
     homebox = "0.27.1";
+    # renovate: packageName=ghcr.io/kejadlen/ketchup
     ketchup = "20261118-3234507-nix";
+    # renovate: packageName=docker.io/miniflux/miniflux
     miniflux = "2.3.6";
+    # renovate: packageName=ghcr.io/paperless-ngx/paperless-ngx
     paperless-ngx = "3.4.2";
-    papra = "26.7.1";
+    # renovate: packageName=ghcr.io/papra-hq/papra
+    papra = "26.7.1-rootless";
     pro-tacts = "ruby-head-zjit"; # Pin once it's out of active development.
+    # renovate: packageName=docker.io/library/redis
     redis = "8.10.3";
     soju = "0.11.1"; # Bump the docker-soju image first.
   };
@@ -437,7 +446,7 @@ in
 
   # https://docs.papra.app/self-hosting/using-docker
   virtualisation.oci-containers.containers.papra = {
-    image = "ghcr.io/papra-hq/papra:${versions.papra}-rootless";
+    image = "ghcr.io/papra-hq/papra:${versions.papra}";
     user = "${toString config.users.users.papra.uid}:${toString config.users.groups.papra.gid}";
     environment = {
       APP_BASE_URL = "https://papra";

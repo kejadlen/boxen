@@ -6,9 +6,18 @@
     {
       "customType": "regex",
       "description": "Container image tags pinned in a host's versions map",
-      "managerFilePatterns": ["/^host_vars/mountain-of-faith\\.yml$/"],
+      "managerFilePatterns": ["/^host_vars/[^.]+\\.yml$/"],
       "matchStrings": [
         "# renovate: packageName=(?<packageName>\\S+)\\n\\s*(?<depName>\\w+): (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Container image tags pinned in a NixOS host's versions attrset",
+      "managerFilePatterns": ["/\\.nix$/"],
+      "matchStrings": [
+        "# renovate: packageName=(?<packageName>\\S+)\\n\\s*(?:versions\\.)?(?<depName>[\\w-]+) = \"(?<currentValue>[^\"]+)\";"
       ],
       "datasourceTemplate": "docker"
     }
@@ -28,6 +37,16 @@
       "description": "Docker versioning reads -rc1 as a variant and would never offer 2.0.0",
       "matchPackageNames": ["pubeldev/prusa_exporter"],
       "versioning": "semver"
+    },
+    {
+      "description": "Tags are <date>-<sha>-nix",
+      "matchPackageNames": ["ghcr.io/kejadlen/ketchup"],
+      "versioning": "regex:^(?<major>\\d{4})(?<minor>\\d{2})(?<patch>\\d{2})-[0-9a-f]+-nix$"
+    },
+    {
+      "description": "Tags are <version>-ls<build>",
+      "matchPackageNames": ["lscr.io/linuxserver/calibre-web"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
     }
   ]
 }
