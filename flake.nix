@@ -35,6 +35,7 @@
               nixos-rebuild
               opentofu
               python
+              renovate
               rumdl
               shellcheck
               sops
