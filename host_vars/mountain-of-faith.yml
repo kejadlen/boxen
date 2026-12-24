@@ -6,4 +6,4 @@ versions:
   # renovate: packageName=pubeldev/prusa_exporter
   prusa_exporter: 2.0.0
   # renovate: packageName=ghcr.io/unpoller/unpoller
-  unpoller: v5.13.6
+  unpoller: v5.14.0
