@@ -25,11 +25,10 @@ versions = {
 };
 ```
 
-The key becomes the commit title's scope, so a bump lands as
-`pihole: 2026.12.0`. That matches the commits written by hand. To add
-an image, give its tag the same comment; a new host's files are already
-covered. The tag must be the whole image tag, which is why ketchup's
-version carries its `-nix` suffix.
+To add an image, give its tag the same comment. The tag must be the
+whole image tag, which is why ketchup's version carries its `-nix`
+suffix. A new host's files are already read, but its bumps need a
+`packageRules` entry to get their own branch (see below).
 
 Most images use Renovate's docker versioning. Four don't, and
 `packageRules` sets their versioning:
@@ -53,19 +52,40 @@ Renovate doesn't watch everything with a version:
 - gamja, the cadvisor overlay, and `bin/mcp-grafana` pin a hash next to
   the version, and Renovate can't compute a new one.
 
+## Branches and cadence
+
+Renovate groups bumps by host, so each pull request is one deploy.
+`renovate/<host>` collects a host's minor and patch bumps, titled
+`<host>: image tag bumps`, and `renovate/major-<host>` holds its majors
+apart, so a major never lands in a routine batch. A new host needs its
+own `packageRules` entry with `matchFileNames`, `groupName`, and
+`commitMessagePrefix`.
+
+The commit title settings live in `packageRules` because the docker
+datasource's defaults override top-level ones.
+
+Renovate opens and adds to branches on Monday mornings, Pacific time.
+It waits until a tag is three days old, but only when the registry
+reports when the tag was pushed. Docker Hub does, though in practice
+only for images written without a `docker.io/` prefix, such as
+`pihole/pihole`. Every other tag goes through right away, with a
+warning on the Dependency Dashboard. Branches rebase onto `main`
+whenever it moves, even outside the schedule.
+
 ## Land an update
 
 GitHub is a push mirror of quire, so a pull request merged on GitHub
 would split the two histories. Land the update through quire instead:
 
-1. Fetch the branch: `jj git fetch --remote github`.
-2. Move `main` to the Renovate commit, rebasing it onto `main` first if
-   it's behind.
+1. Fetch the branches: `jj git fetch --remote github`.
+2. Move `main` to the branch:
+   `jj bookmark set main -r renovate/<host>@github`.
 3. Push to quire, which pushes `main` on to the mirror.
+4. Deploy that host: `just imperishable-night` or
+   `just playbook <host>`.
 
-If the commit kept its hash, GitHub marks the pull request merged. If
-it was rebased, Renovate sees the bump already on `main` and closes the
-pull request on its next run.
-
-Renovate only edits the version. Deploying it is still a playbook run
-or, on a NixOS host, a rebuild.
+The branch sits on `main`, so step 2 is a fast-forward, and GitHub
+marks the pull request merged. Landing a second host before Renovate
+rebases it means rebasing that branch onto `main` first. Renovate then
+sees the bumps already on `main` and closes the pull request on its
+next run.

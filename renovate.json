@@ -22,12 +22,43 @@
       "datasourceTemplate": "docker"
     }
   ],
+  "timezone": "America/Los_Angeles",
+  "schedule": ["* 0-5 * * 1"],
+  "rebaseWhen": "behind-base-branch",
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "semanticCommits": "disabled",
-  "commitMessagePrefix": "{{{depName}}}:",
   "commitMessageAction": "",
-  "commitMessageTopic": "",
-  "commitMessageExtra": "{{{newValue}}}",
   "packageRules": [
+    {
+      "description": "One branch per host, so each pull request is one deploy",
+      "matchFileNames": ["imperishable-night/**"],
+      "groupName": "imperishable-night",
+      "commitMessagePrefix": "imperishable-night:"
+    },
+    {
+      "matchFileNames": ["host_vars/mountain-of-faith.yml"],
+      "groupName": "mountain-of-faith",
+      "commitMessagePrefix": "mountain-of-faith:"
+    },
+    {
+      "matchFileNames": ["host_vars/legacy-of-lunatic-kingdom.yml"],
+      "groupName": "legacy-of-lunatic-kingdom",
+      "commitMessagePrefix": "legacy-of-lunatic-kingdom:"
+    },
+    {
+      "description": "Set here, not top-level: the docker datasource's defaults override top-level commit message settings",
+      "matchFileNames": ["imperishable-night/**", "host_vars/*.yml"],
+      "groupSingleUpdates": true,
+      "group": {
+        "commitMessageTopic": "image tag bumps",
+        "commitMessageExtra": ""
+      }
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "group": { "commitMessageTopic": "major image tag bumps" }
+    },
     {
       "description": "Tags are <date>-<time>-<sha>",
       "matchPackageNames": ["ghcr.io/kejadlen/glowdown/firmament-server"],
