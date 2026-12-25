@@ -12,13 +12,13 @@ let
     # renovate: packageName=docker.io/authelia/authelia
     authelia = "4.39.28";
     # renovate: packageName=lscr.io/linuxserver/calibre-web
-    calibre-web = "0.6.26-ls383";
+    calibre-web = "0.6.28-ls415";
     # renovate: packageName=docker.io/superseriousbusiness/gotosocial
-    gotosocial = "0.22.3";
+    gotosocial = "0.22.6";
     # renovate: packageName=ghcr.io/sysadminsmedia/homebox
     homebox = "0.27.1";
     # renovate: packageName=ghcr.io/kejadlen/ketchup
-    ketchup = "20261118-3234507-nix";
+    ketchup = "20261120-9f8081f-nix";
     # renovate: packageName=docker.io/miniflux/miniflux
     miniflux = "2.3.6";
     # renovate: packageName=ghcr.io/paperless-ngx/paperless-ngx

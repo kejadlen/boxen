@@ -11,7 +11,7 @@ let
 
   versions = {
     # renovate: packageName=docker.io/grafana/grafana
-    grafana = "12.4.3";
+    grafana = "12.4.18";
     # renovate: packageName=quay.io/victoriametrics/victoria-logs
     victoria-logs = "v1.44.0";
     # renovate: packageName=quay.io/victoriametrics/victoria-metrics
