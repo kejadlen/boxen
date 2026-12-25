@@ -18,7 +18,7 @@ let
     # renovate: packageName=ghcr.io/sysadminsmedia/homebox
     homebox = "0.27.1";
     # renovate: packageName=ghcr.io/kejadlen/ketchup
-    ketchup = "20261118-3234507-nix";
+    ketchup = "20261120-9f8081f-nix";
     # renovate: packageName=docker.io/miniflux/miniflux
     miniflux = "2.3.6";
     # renovate: packageName=ghcr.io/paperless-ngx/paperless-ngx
