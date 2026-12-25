@@ -25,7 +25,7 @@ let
     paperless-ngx = "3.6.3";
     pro-tacts = "ruby-head-zjit"; # Pin once it's out of active development.
     # renovate: packageName=docker.io/library/redis
-    redis = "8.10.3";
+    redis = "8.12.2";
     soju = "0.11.1"; # Bump the docker-soju image first.
   };
 
