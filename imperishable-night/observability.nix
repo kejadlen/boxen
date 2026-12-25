@@ -17,7 +17,7 @@ let
     # renovate: packageName=quay.io/victoriametrics/victoria-metrics
     victoria-metrics = "v1.159.0";
     # renovate: packageName=quay.io/victoriametrics/victoria-traces
-    victoria-traces = "v0.9.0";
+    victoria-traces = "v0.13.0";
   };
 
   # The image runs as grafana's uid, with root's group.
