@@ -23,8 +23,6 @@ let
     miniflux = "2.3.7";
     # renovate: packageName=ghcr.io/paperless-ngx/paperless-ngx
     paperless-ngx = "3.6.3";
-    # renovate: packageName=ghcr.io/papra-hq/papra
-    papra = "26.7.1-rootless";
     pro-tacts = "ruby-head-zjit"; # Pin once it's out of active development.
     # renovate: packageName=docker.io/library/redis
     redis = "8.10.3";
@@ -99,19 +97,6 @@ let
           "groups"
         ];
       }
-      {
-        client_id = "papra";
-        client_name = "Papra";
-        client_secret = "$argon2id$v=19$m=65536,t=3,p=4$JWAA21Q2LlkErQdPQrWWSA$Eu0m8JmRv+540M306UeZX4AD1xnbypPp+NArMLvWmWU";
-        redirect_uris = [ "https://papra/api/auth/oauth2/callback/authelia" ];
-        # better-auth sends the secret in the body.
-        token_endpoint_auth_method = "client_secret_post";
-        scopes = [
-          "openid"
-          "email"
-          "profile"
-        ];
-      }
     ];
   };
 in
@@ -131,7 +116,6 @@ in
     "d /var/lib/paperless-ngx/data 0700 1000 1000 -"
     "d /var/lib/paperless-ngx/export 0700 1000 1000 -"
     "d /var/lib/paperless-ngx/media 0700 1000 1000 -"
-    "d /var/lib/papra 0700 papra papra -"
     # redis's image runs as 999 and creates the socket; paperless-ngx's group reaches it.
     "d /run/paperless-redis 0750 999 1000 -"
     "d /var/lib/pro-tacts 0755 root root -"
@@ -406,61 +390,6 @@ in
     networks = [ "docs" ];
     # s6 copies the environment into /run and runs services from it.
     extraOptions = [ "--tmpfs=/run:rw,exec,nosuid,nodev" ];
-  };
-
-  # A fixed uid for the bind mount's ownership; the rootless image's own nonroot uid isn't pinned across builds.
-  users.groups.papra.gid = 398;
-  users.users.papra = {
-    isSystemUser = true;
-    uid = 398;
-    group = "papra";
-  };
-
-  sops.secrets."papra/auth_secret" = { };
-  sops.secrets."papra/oidc_client_secret" = { };
-  # A rendered config file, like gotosocial's, keeps secrets out of podman's
-  # environment database; papra loads it from PAPRA_CONFIG_DIR.
-  sops.templates."papra.config.json" = {
-    owner = "papra";
-    content = builtins.toJSON {
-      auth = {
-        secret = config.sops.placeholder."papra/auth_secret";
-        providers.customs = [
-          {
-            providerId = "authelia";
-            providerName = "Authelia";
-            clientId = "papra";
-            clientSecret = config.sops.placeholder."papra/oidc_client_secret";
-            discoveryUrl = "https://auth.kejadlen.dev/.well-known/openid-configuration";
-            scopes = [
-              "openid"
-              "email"
-              "profile"
-            ];
-          }
-        ];
-      };
-    };
-    restartUnits = [ "podman-papra.service" ];
-  };
-
-  # https://docs.papra.app/self-hosting/using-docker
-  virtualisation.oci-containers.containers.papra = {
-    image = "ghcr.io/papra-hq/papra:${versions.papra}";
-    user = "${toString config.users.users.papra.uid}:${toString config.users.groups.papra.gid}";
-    environment = {
-      APP_BASE_URL = "https://papra";
-      # Authelia is the only login; registration stays on so any Authelia
-      # user's first sign-in creates their papra account.
-      AUTH_PROVIDERS_EMAIL_IS_ENABLED = "false";
-      # The 25 MiB default turns away scanned PDFs from paperless-ngx.
-      DOCUMENT_STORAGE_MAX_UPLOAD_SIZE = toString (100 * 1024 * 1024);
-    };
-    volumes = [
-      "/var/lib/papra:/app/app-data"
-      "${config.sops.templates."papra.config.json".path}:/app/app-data/papra.config.json:ro"
-    ];
-    networks = [ "papra" ];
   };
 
   # https://quire.kejadlen.dev/pro-tacts

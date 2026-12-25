@@ -28,8 +28,8 @@ versions = {
 The key becomes the commit title's scope, so a bump lands as
 `pihole: 2026.12.0`. That matches the commits written by hand. To add
 an image, give its tag the same comment; a new host's files are already
-covered. The tag must be the whole image tag, which is why papra's
-version carries its `-rootless` variant.
+covered. The tag must be the whole image tag, which is why ketchup's
+version carries its `-nix` suffix.
 
 Most images use Renovate's docker versioning. Four don't, and
 `packageRules` sets their versioning:
