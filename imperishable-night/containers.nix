@@ -22,7 +22,7 @@ let
     # renovate: packageName=docker.io/miniflux/miniflux
     miniflux = "2.3.6";
     # renovate: packageName=ghcr.io/paperless-ngx/paperless-ngx
-    paperless-ngx = "3.4.2";
+    paperless-ngx = "3.6.3";
     # renovate: packageName=ghcr.io/papra-hq/papra
     papra = "26.7.1-rootless";
     pro-tacts = "ruby-head-zjit"; # Pin once it's out of active development.
