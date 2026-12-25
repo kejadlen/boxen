@@ -12,7 +12,7 @@ let
     # renovate: packageName=docker.io/authelia/authelia
     authelia = "4.39.28";
     # renovate: packageName=lscr.io/linuxserver/calibre-web
-    calibre-web = "0.6.26-ls383";
+    calibre-web = "0.6.28-ls415";
     # renovate: packageName=docker.io/superseriousbusiness/gotosocial
     gotosocial = "0.22.3";
     # renovate: packageName=ghcr.io/sysadminsmedia/homebox
