@@ -34,6 +34,7 @@ let
   };
 
   versions = {
+    # renovate: packageName=ghcr.io/kejadlen/caddy-kejadlen
     caddy = "2.11.9-2026.11.06";
     gamja = "caf6e99";
   };

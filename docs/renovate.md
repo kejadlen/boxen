@@ -30,9 +30,12 @@ whole image tag, which is why ketchup's version carries its `-nix`
 suffix. A new host's files are already read, but its bumps need a
 `packageRules` entry to get their own branch (see below).
 
-Most images use Renovate's docker versioning. Four don't, and
+Most images use Renovate's docker versioning. Five don't, and
 `packageRules` sets their versioning:
 
+- caddy-kejadlen tags are `<caddy version>-<yyyymmdd>`, so a regex
+  orders them by Caddy's version and then the build date, and skips the
+  bare `<caddy version>` tags.
 - firmament tags are `<date>-<time>-<sha>`, so a regex orders them by
   date and time.
 - prusa_exporter uses semver, because docker versioning reads the
@@ -45,8 +48,6 @@ Most images use Renovate's docker versioning. Four don't, and
 Renovate doesn't watch everything with a version:
 
 - pro-tacts and quire run floating tags, so there's nothing to bump.
-- caddy-kejadlen and soju are images rebuilt by hand, so bumping them is
-  part of that rebuild.
 - The `flake.lock` files and `.terraform.lock.hcl` have no lock file
   updates turned on.
 - gamja, the cadvisor overlay, and `bin/mcp-grafana` pin a hash next to

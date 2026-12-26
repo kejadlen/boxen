@@ -26,7 +26,8 @@ let
     pro-tacts = "ruby-head-zjit"; # Pin once it's out of active development.
     # renovate: packageName=docker.io/library/redis
     redis = "8.10.3";
-    soju = "0.11.1"; # Bump the docker-soju image first.
+    # renovate: packageName=ghcr.io/kejadlen/soju
+    soju = "0.11.1";
   };
 
   # Secrets come from secrets.yml and the _FILE variables, so none reach the store.
