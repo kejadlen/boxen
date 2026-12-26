@@ -2,4 +2,4 @@ versions:
   # renovate: packageName=ghcr.io/esphome/esphome
   esphome: 2026.12.2 # keep in step with Home Assistant's ESPHome add-on
   # renovate: packageName=ghcr.io/kejadlen/caddy-kejadlen
-  caddy: 2.11.7-2026.10.07
+  caddy: 2.11.9-20261226

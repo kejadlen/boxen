@@ -13,7 +13,7 @@ let
   podmanNetwork = "legacy_of_lunatic_kingdom";
 
   # renovate: packageName=ghcr.io/kejadlen/caddy-kejadlen
-  versions.caddy = "2.11.7-2026.10.07";
+  versions.caddy = "2.11.9-20261226";
 in
 {
   nixpkgs.hostPlatform = "x86_64-linux";
